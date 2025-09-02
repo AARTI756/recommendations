@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Backend – Recommendations</title>
+  <style>
+    :root{
+      --bg: #0e1117;
+      --card: #151a23;
+      --muted: #9aa4b2;
+      --text: #e6eaf0;
+      --primary: #6ea8fe;
+      --accent: #7cf9d2;
+      --border: #232a36;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% -10%, #162035 0%, transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, #132a2a 0%, transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0 8px; border-bottom:1px solid var(--border);
+    }
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700}
+    .logo{
+      width:36px; height:36px; border-radius:8px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: var(--shadow);
+    }
+    .badge{
+      font-size:12px; padding:4px 8px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted);
+    }
+
+    .hero{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; margin-top:32px; align-items:stretch;
+    }
+    @media (max-width:920px){ .hero{grid-template-columns:1fr} }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)) , var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:28px;
+    }
+
+    .title{
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height:1.15; margin:0 0 12px; letter-spacing:.2px;
+    }
+    .subtitle{color:var(--muted); margin:0 0 22px}
+
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 4px}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 16px; border-radius:12px; font-weight:600;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: transform .06s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--primary), #9cc2ff);
+      color:#0b1220; box-shadow: 0 8px 20px rgba(110,168,254,.35);
+    }
+    .btn-primary:active{transform: translateY(1px)}
+    .btn-ghost{
+      background: transparent; border:1px solid var(--border); color:var(--text);
+    }
+    .btn-ghost:active{transform: translateY(1px)}
+
+    .api{
+      margin-top:16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+      background:#0c1018; border:1px dashed var(--border); padding:12px; border-radius:12px;
+    }
+    code{
+      background:#0b0f16; border:1px solid #1c2330; padding:8px 10px; border-radius:8px;
+      color:#d6e2ff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size:.92rem
+    }
+    .copy{padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0e1420; color:var(--text); cursor:pointer}
+    .copy:active{transform: translateY(1px)}
+
+    .card-grid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-top:8px;
+    }
+    @media (max-width:920px){ .card-grid{grid-template-columns:1fr; } }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)) , var(--card);
+      border:1px solid var(--border); border-radius:14px; padding:18px;
+      transition: transform .08s ease, border-color .2s ease;
+      min-height:140px;
+    }
+    .card:hover{transform: translateY(-2px); border-color:#2b3546}
+    .card h3{margin:4px 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14.5px}
+
+    .footer{
+      margin-top:28px; padding-top:18px; border-top:1px solid var(--border);
+      color:var(--muted); font-size:13.5px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    }
+    a{color:var(--primary); text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Python Backend</div>
+      </div>
+      <span class="badge">Azure App Service • Flask</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="panel">
+        <h1 class="title">
+          {{ message if message is defined else "Welcome to Python Backend Service!" }}
+        </h1>
+        <p class="subtitle">
+          This backend serves <strong>analytics</strong> and <strong>personalized course recommendations</strong>
+          for the E-Learning platform.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/recommendations" target="_blank" rel="noopener">
+            ▶ Try Recommendations API
+          </a>
+          <a class="btn btn-ghost" href="https://{{ request.host if request is defined else 'your-app-name.azurewebsites.net' }}/" target="_blank" rel="noopener">
+            Open Home
+          </a>
+        </div>
+
+        <div class="api">
+          <span>Endpoint:</span>
+          <code id="ep">https://{{ request.host if request is defined else 'your-app-name.azurewebsites.net' }}/recommendations</code>
+          <button class="copy" id="copyBtn" aria-label="Copy endpoint">Copy</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="card-grid">
+          <div class="card">
+            <h3>Fast JSON API</h3>
+            <p>Lightweight REST endpoint returning recommended courses in JSON format.</p>
+          </div>
+          <div class="card">
+            <h3>Azure Ready</h3>
+            <p>Deployed on Azure App Service with Gunicorn. CI/CD possible via GitHub.</p>
+          </div>
+          <div class="card">
+            <h3>Easy to Extend</h3>
+            <p>Plug in ML models later to personalize recommendations by user profile.</p>
+          </div>
+          <div class="card">
+            <h3>Clean Structure</h3>
+            <p>Single-file template with embedded CSS; no external dependencies.</p>
+          </div>
+          <div class="card">
+            <h3>Secure Defaults</h3>
+            <p>Server-side only; add auth and rate limiting as you scale.</p>
+          </div>
+          <div class="card">
+            <h3>Observability</h3>
+            <p>Use Azure Log Stream & App Insights to monitor requests and errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>© {{  now().year if now is defined else '2025' }} Python Backend • Flask on Azure</span>
+      <span>Docs: <a href="/recommendations" target="_blank" rel="noopener">/recommendations</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const btn = document.getElementById('copyBtn');
+      const ep = document.getElementById('ep');
+      if(btn && ep){
+        btn.addEventListener('click', async () => {
+          try{
+            await navigator.clipboard.writeText(ep.textContent.trim());
+            btn.textContent = 'Copied!';
+            setTimeout(()=> btn.textContent='Copy', 1200);
+          }catch(e){
+            btn.textContent = 'Copy failed';
+            setTimeout(()=> btn.textContent='Copy', 1200);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
